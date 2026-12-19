@@ -1,0 +1,32 @@
+{
+ "version": 1,
+ "cats": [],
+ "dashboard": [],
+ "prefs": {
+  "ciudad": {
+   "nombre": "Córdoba",
+   "lat": 37.8882,
+   "lon": -4.7794
+  },
+  "noticias": [
+   "elpais",
+   "elpais-dep",
+   "marca",
+   "xataka"
+  ],
+  "fuentesExtra": [],
+  "ligas": [
+   "soccer/esp.1",
+   "soccer/uefa.champions",
+   "basketball/nba"
+  ],
+  "fondo": "wiki",
+  "fondoUrl": "",
+  "widgets": {
+   "tiempo": true,
+   "noticias": true,
+   "deportes": true
+  },
+  "iconos": "web"
+ }
+}
