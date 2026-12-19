@@ -3674,22 +3674,6 @@
      "t": "YouTube",
      "u": "https://www.youtube.com/",
      "ic": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABnUlEQVR4nKxTvUoDQRD+du9ODUJAYyVREztFEP8KEXwDH8DON7DyKbQWbCxsfQiRIIJiIYht0KQS1CBK1CQ3fpPdeHdW/i23N7uzM7PfzHwbgkMAQ2HhZGos+P2FZPXqgpiHYtTZOMWPh/fVxcwY0LfEoMNAMEiZozrkeeBNO/y1CbIJdF4oH4D3c4OrGhHMr1GxT4MRZ2ydyOBKA4x7i3uuNzTAMW9dZeQWvay35mw5EJYg4k8n46ZQEUT0qdBBJrmgQmgpGoCyE6I8ESKKIsRPEazVdMLERqX6mBI3tuBudvWAVflssLlucLQHLC8SQYO6N6OHSX7qIwW9cSDJjwc+Dtqs28osUDkADneBUhHdtIxJtzpn8cfBvPCqkdxWhJ+7IWSaJ5fA1jZweuaB9mv90i1psgtzNeIadcXv5kZJ+GVSo35n0Gow9byg69frhnjyoq7VrbLwxWwbA0H1xgG0+VQbjW8jfBvbVU2BGGWKll+IFHrGA9knogplqJBIZsdTeXqc+ZHKdojbb1DZPLKtpPL17X89pt8/5w8AAAD//9kL5poAAAAGSURBVAMA7iCMXqNqsDEAAAAASUVORK5CYII="
-    },
-    {
-     "id": "fl0m8u05",
-     "t": "Discord",
-     "u": "https://discord.com/channels/@me",
-     "ic": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB1ElEQVR4nJRTy0ocQRQ9t6YdM2YMCSQxJhBaE5cJRCELRQRBEFy7EFwoYuNScO0/iOCmB3GpO0EQBMGNuBF8oH7AIPh+LHzMaDvT17pV0+PMoKAHmq66dc6t+yoHFRj0guYA915I3Akm11o5rUArcVT7M358s5RP0cLzuOaKbycZ+SF6MleA9YlK1VJy1PcpU3RgxTdLmtCOV4FWP1CyW5wo2V7zzcTrxSaSdonWuJKcs5zdiLKJxYB/fxx8/UzY3MkZW/NfB6fnjK3dHPL5ggtm1KhEi5PRBSvNeWTgHdr+O2bd31tddu/aeg5T03c2CSKIVinoahfwo14Vxc9BzoQTQbR6R24pQXBxyZibDxAEMJ+sxSZoLbuAXFV6Q6MbM//tvRwWlgLsH4Tmk7XYBL8KnAiODIn+N8km+d7WoqO1Ct+/KfxusP7HxxJoarTCiGPBaSfUE0Zg40Cq3PAzjnMd7uFJiDC0tOOzEJ8+KtR9IcOJYLTSxkyY3ZCqCurrlG5bDIvLD2Wh9nRVmbYenXB0OxKUaDGqvuFrn8HDeAN061OzqVrPJCmzLeP5Bvmq1UgrNWSmZbbFqx6xF2UyfcKJ3oGNpALF52wGjFxL4DS98JwfAQAA//9BAB+8AAAABklEQVQDAPIuu1Gzg8i5AAAAAElFTkSuQmCC"
-    },
-    {
-     "id": "yz0dl9g7",
-     "t": "TikTok",
-     "u": "https://www.tiktok.com/"
-    },
-    {
-     "id": "itmamomb",
-     "t": "X (Twitter)",
-     "u": "https://x.com/"
     }
    ]
   },
