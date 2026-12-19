@@ -3612,12 +3612,6 @@
    "title": "Inteligencia artificial",
    "links": [
     {
-     "id": "8pfmnedi",
-     "t": "Abogado Virtual",
-     "u": "https://app.aiprm.com/gpts/g-j2sGXXAum/abogado-virtual-leyes-espana",
-     "ic": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAABW0lEQVR4nJRSPcuCYBRN+4Cgtmppq9YiqiVaGlpqjKaopR/TH+pvFEVDgoqL+IGioiIKor4HhEdfEaJnkOfe+5x7zrlXuvLjoUuzFEXRdHmpWoyr1SRJcEm/JCwHoHEcx7isVqvRaGSaZhAEaT57U2A4nU7r9dowDDRutVq6rl+v1zAMSxg6nc75fD4ej4/Hw/O8drt9v98Ph0Ov1/N9X1XVlIfO65nP55qmfT4flAVBkCTp+XzOZrN6vU6cZAwQAN3QsN1u4dW27cvlAphlWWghy3LKkAH6/f5wOMQ0WZZFv2az+X6/G42G4ziQxHEcSshnklzXHQwG+/1eFMXJZAIw3k2n091uB1oyaJoYUBSF5/nFYgHRMB1FUbfbhWlMFu4JgMqbRmq5XI7H481mg/bAv16v2+2WnztVWFzaBpJqtRrDMIBV/p/i4uAsXXZpWAIgVOQ3+cLw9fwBAAD//0uwZ2gAAAAGSURBVAMAtsa2wDKiW1QAAAAASUVORK5CYII="
-    },
-    {
      "id": "w4wu4qua",
      "t": "ChatGPT",
      "u": "https://chatgpt.com/"
