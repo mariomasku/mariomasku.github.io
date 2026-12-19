@@ -3612,17 +3612,6 @@
    "title": "Inteligencia artificial",
    "links": [
     {
-     "id": "6gh8mgst",
-     "t": "ChatPDF",
-     "u": "https://www.chatpdf.com/c/VwEIGfWZzCn7XnnnC5Vtz"
-    },
-    {
-     "id": "d3w1aqja",
-     "t": "Claude",
-     "u": "https://claude.ai/new",
-     "ic": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACgklEQVR4nIyTz0tUURTHz7nv+UZLyCJCivIHZpZhYQr9ok0FLVpkNI2KtCkobJMgjuFGDHSsoE2LWrQqmDELo8DoDwiCjFAyx0mLCHKKGAtjxpl5756+M87IjCJ04D7ePfd7Puec+0PRCgt5mztDXS0ns/MPvW4r2NXcQGuYyp1863AXCcmAsL4vbreR8pmL3Masn/8XYPud4ZgQPcBvxXSF0bTk5UoS/pz6m/W6d0x7PW9RZWs2xkx9przNhw3SHbZtdoqK9ShtnReW64A9DQlvISXjX66dKUmQegV5DbGWvApMJmTmE4ap37EUNmK5j4nqP3V5mkhkGyTjiULXw3Qw8aNq32N/HmCnL/DesY39RDLJokcVUxkxfdVMPcJUSloAotOQflx0Cq7kts25E+ntVaHoVDu8PkzXZ9xxDBeGA/8hgBIsVI8eakWpUQ52t5xikoOsKQLnPMYfZlmHgAGM8hy+nYFZGBNI98Yx+J6JYwsqkTKtuESR3gwQBOwCSCjf5uEZQRWvsam/xFE/d/cHJnmFiGa63VWOqEGIGyHeCpeRWRoT5ifY1CPYuKOgbySWTjMbmLpE0QJ1wxFqF6G7nEYLemdsbhpUjuA6u0ifq6VaOxSfrv7umptZBkQtNYaMtmg+BnIjMhwnZh9amoO/GJI6QH+bMfViwpk9u++2P7h8jBlrXYhsaDAMpwDJ+0zWHtyXPSg7nNS6A+ulIhwBfKjQiI/k3YOU7RocGrc2/S3WovwQXqzyDc+Q4gbAwntvDYchuYrT6tbKepnUcmEVIGVGPIkq5VLNzcDS4xE5gIcUziQIoKU2bcUXMsC0rTqFXAt5PZdNQz2r7Pf/WEvzDwAA//8h4MrkAAAABklEQVQDAJvOAgfrQEGgAAAAAElFTkSuQmCC"
-    },
-    {
      "id": "77hsr3zu",
      "t": "DeepSeek",
      "u": "https://www.deepseek.com/",
@@ -3668,6 +3657,12 @@
      "id": "w4wu4qua",
      "t": "ChatGPT",
      "u": "https://chatgpt.com/"
+    },
+    {
+     "id": "d3w1aqja",
+     "t": "Claude",
+     "u": "https://claude.ai/new",
+     "ic": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACgklEQVR4nIyTz0tUURTHz7nv+UZLyCJCivIHZpZhYQr9ok0FLVpkNI2KtCkobJMgjuFGDHSsoE2LWrQqmDELo8DoDwiCjFAyx0mLCHKKGAtjxpl5756+M87IjCJ04D7ePfd7Puec+0PRCgt5mztDXS0ns/MPvW4r2NXcQGuYyp1863AXCcmAsL4vbreR8pmL3Masn/8XYPud4ZgQPcBvxXSF0bTk5UoS/pz6m/W6d0x7PW9RZWs2xkx9przNhw3SHbZtdoqK9ShtnReW64A9DQlvISXjX66dKUmQegV5DbGWvApMJmTmE4ap37EUNmK5j4nqP3V5mkhkGyTjiULXw3Qw8aNq32N/HmCnL/DesY39RDLJokcVUxkxfdVMPcJUSloAotOQflx0Cq7kts25E+ntVaHoVDu8PkzXZ9xxDBeGA/8hgBIsVI8eakWpUQ52t5xikoOsKQLnPMYfZlmHgAGM8hy+nYFZGBNI98Yx+J6JYwsqkTKtuESR3gwQBOwCSCjf5uEZQRWvsam/xFE/d/cHJnmFiGa63VWOqEGIGyHeCpeRWRoT5ifY1CPYuKOgbySWTjMbmLpE0QJ1wxFqF6G7nEYLemdsbhpUjuA6u0ifq6VaOxSfrv7umptZBkQtNYaMtmg+BnIjMhwnZh9amoO/GJI6QH+bMfViwpk9u++2P7h8jBlrXYhsaDAMpwDJ+0zWHtyXPSg7nNS6A+ulIhwBfKjQiI/k3YOU7RocGrc2/S3WovwQXqzyDc+Q4gbAwntvDYchuYrT6tbKepnUcmEVIGVGPIkq5VLNzcDS4xE5gIcUziQIoKU2bcUXMsC0rTqFXAt5PZdNQz2r7Pf/WEvzDwAA//8h4MrkAAAABklEQVQDAJvOAgfrQEGgAAAAAElFTkSuQmCC"
     }
    ]
   },
