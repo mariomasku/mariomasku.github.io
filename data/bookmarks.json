@@ -3612,11 +3612,6 @@
    "title": "Inteligencia artificial",
    "links": [
     {
-     "id": "w4wu4qua",
-     "t": "ChatGPT",
-     "u": "https://chatgpt.com/"
-    },
-    {
      "id": "6gh8mgst",
      "t": "ChatPDF",
      "u": "https://www.chatpdf.com/c/VwEIGfWZzCn7XnnnC5Vtz"
@@ -3668,6 +3663,11 @@
      "t": "YouTube",
      "u": "https://www.youtube.com/",
      "ic": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABnUlEQVR4nKxTvUoDQRD+du9ODUJAYyVREztFEP8KEXwDH8DON7DyKbQWbCxsfQiRIIJiIYht0KQS1CBK1CQ3fpPdeHdW/i23N7uzM7PfzHwbgkMAQ2HhZGos+P2FZPXqgpiHYtTZOMWPh/fVxcwY0LfEoMNAMEiZozrkeeBNO/y1CbIJdF4oH4D3c4OrGhHMr1GxT4MRZ2ydyOBKA4x7i3uuNzTAMW9dZeQWvay35mw5EJYg4k8n46ZQEUT0qdBBJrmgQmgpGoCyE6I8ESKKIsRPEazVdMLERqX6mBI3tuBudvWAVflssLlucLQHLC8SQYO6N6OHSX7qIwW9cSDJjwc+Dtqs28osUDkADneBUhHdtIxJtzpn8cfBvPCqkdxWhJ+7IWSaJ5fA1jZweuaB9mv90i1psgtzNeIadcXv5kZJ+GVSo35n0Gow9byg69frhnjyoq7VrbLwxWwbA0H1xgG0+VQbjW8jfBvbVU2BGGWKll+IFHrGA9knogplqJBIZsdTeXqc+ZHKdojbb1DZPLKtpPL17X89pt8/5w8AAAD//9kL5poAAAAGSURBVAMA7iCMXqNqsDEAAAAASUVORK5CYII="
+    },
+    {
+     "id": "w4wu4qua",
+     "t": "ChatGPT",
+     "u": "https://chatgpt.com/"
     }
    ]
   },
