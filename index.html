@@ -1,787 +1,195 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Hub OS</title>
-  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/5278/5278402.png">
-  <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/5278/5278402.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
-  <style>
-    /* VARIABLES DE TEMA */
-    :root {
-      --bg: #0f111a;
-      --sidebar: #151824;
-      --card: #1c2030;
-      --card-hover: #23293d;
-      --border: rgba(255, 255, 255, 0.06);
-      --input-bg: #1c2030;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #4f46e5;
-      --accent-hover: #6366f1;
-      --shadow: rgba(0, 0, 0, 0.4);
-    }
-
-    [data-theme="light"] {
-      --bg: #f8fafc;
-      --sidebar: #ffffff;
-      --card: #ffffff;
-      --card-hover: #f1f5f9;
-      --border: rgba(0, 0, 0, 0.06);
-      --input-bg: #f1f5f9;
-      --text: #0f172a;
-      --muted: #64748b;
-      --accent: #4f46e5;
-      --accent-hover: #3730a3;
-      --shadow: rgba(0, 0, 0, 0.08);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      transition: background-color 0.2s, border-color 0.2s, color 0.2s;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
-      min-height: 100vh;
-    }
-
-    body.modal-open {
-      overflow: hidden; /* Bloquea el scroll principal */
-    }
-
-    /* CLASE CRÍTICA DE CONTROL DE VISIBILIDAD */
-    .hidden {
-      display: none !important;
-    }
-
-    .layout {
-      display: flex;
-    }
-
-    /* BARRA LATERAL */
-    .sidebar {
-      width: 280px;
-      background: var(--sidebar);
-      border-right: 1px solid var(--border);
-      padding: 24px;
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      z-index: 10;
-    }
-
-    .brand {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-    }
-
-    .brand-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #4f46e5, #7c3aed);
-      color: white;
-      font-weight: 700;
-      font-size: 15px;
-    }
-
-    .brand h1 { font-size: 18px; font-weight: 600; }
-    .brand p { color: var(--muted); font-size: 12px; }
-
-    .search {
-      width: 100%;
-      border: 1px solid var(--border);
-      background: var(--input-bg);
-      color: var(--text);
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 14px;
-      outline: none;
-    }
-    .search:focus { border-color: var(--accent); }
-
-    .sidebar-section {
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      min-height: 0;
-    }
-
-    .sidebar-section h3 {
-      color: var(--muted);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 10px;
-    }
-
-    /* CONTENEDOR DE ETIQUETAS */
-    .tags-scroll-container {
-      flex: 1;
-      background: var(--input-bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow-y: auto;
-      padding: 10px;
-    }
-
-    .tag-checkbox-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 10px;
-      font-size: 13px;
-      cursor: pointer;
-      border-radius: 6px;
-    }
-    .tag-checkbox-item:hover { background: var(--card-hover); }
-
-    .sidebar-footer {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .btn-action {
-      width: 100%;
-      border: 1px solid var(--border);
-      background: var(--input-bg);
-      color: var(--text);
-      padding: 11px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 500;
-      font-size: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-    .btn-action:hover { background: var(--card-hover); }
-    .btn-primary-sidebar { background: var(--accent); color: white; border: none; }
-    .btn-primary-sidebar:hover { background: var(--accent-hover); }
-
-    /* CONTENIDO PRINCIPAL */
-    .content {
-      flex: 1;
-      padding: 40px;
-      max-width: 1400px;
-      margin: 0 auto;
-    }
-
-    .category-block {
-      margin-bottom: 32px;
-      padding: 14px;
-      border: 2px solid transparent;
-      border-radius: 12px;
-    }
-    
-    /* Feedback visual al arrastrar categorías */
-    .category-block.drag-over-cat {
-      border-color: var(--accent);
-      background: rgba(79, 70, 229, 0.04);
-    }
-
-    .category-title {
-      font-size: 16px;
-      font-weight: 600;
-      margin-bottom: 16px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: grab;
-      user-select: none;
-      padding: 4px 8px;
-      border-radius: 6px;
-    }
-    .category-title:active { cursor: grabbing; background: var(--input-bg); }
-    .category-title::before {
-      content: "⋮⋮";
-      color: var(--muted);
-      font-size: 13px;
-      opacity: 0.6;
-    }
-
-    /* REJILLA ULTRA COMPACTA */
-    .apps-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 12px;
-      min-height: 60px; /* Margen para poder soltar tarjetas en bloques vacíos */
-    }
-
-    .app-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      box-shadow: 0 2px 6px var(--shadow);
-      cursor: grab;
-    }
-    .app-card:active { cursor: grabbing; opacity: 0.5; }
-    .app-card:hover {
-      transform: translateY(-1px);
-      background: var(--card-hover);
-      border-color: var(--accent);
-    }
-
-    .app-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      background: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-    .app-icon img { width: 22px; height: 22px; object-fit: contain; }
-
-    .app-info {
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }
-
-    .app-name { font-weight: 600; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .app-desc { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    /* MODAL DE ADMINISTRACIÓN CENTRADO */
-    .modal-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      background: rgba(0, 0, 0, 0.7);
-      backdrop-filter: blur(5px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 100;
-    }
-
-    .admin-modal {
-      background: var(--sidebar);
-      border: 1px solid var(--border);
-      width: 90%;
-      max-width: 650px;
-      max-height: 85vh;
-      border-radius: 16px;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 20px 50px var(--shadow);
-      overflow: hidden;
-    }
-
-    .modal-header {
-      padding: 20px 24px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .modal-header h2 { font-size: 18px; font-weight: 600; }
-
-    .modal-body {
-      padding: 24px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .admin-form input, .admin-form textarea {
-      width: 100%;
-      margin-bottom: 10px;
-      border: 1px solid var(--border);
-      background: var(--input-bg);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 13px;
-      outline: none;
-    }
-    .admin-form input:focus, .admin-form textarea:focus { border-color: var(--accent); }
-
-    /* LISTA DE EDICIÓN INTERNA */
-    .admin-list-container {
-      border-top: 1px solid var(--border);
-      padding-top: 15px;
-    }
-    .admin-list-container h4 { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
-    
-    .admin-scroll-list {
-      max-height: 220px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding-right: 4px;
-    }
-
-    .admin-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 10px 14px;
-      border-radius: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-    }
-
-    .admin-item-actions { display: flex; gap: 6px; }
-    .admin-item-actions button {
-      border: none;
-      padding: 6px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 11px;
-      color: white;
-    }
-    .btn-edit { background: #4b5563; }
-    .btn-delete { background: #dc2626; }
-
-    @media(max-width: 768px) {
-      .layout { flex-direction: column; }
-      .sidebar { width: 100%; height: auto; position: relative; }
-      .content { padding: 20px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Inicio</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%238b85ff'/><path d='M16.5 18.5 12 15.3l-4.5 3.2V6.8A1.3 1.3 0 0 1 8.8 5.5h6.4a1.3 1.3 0 0 1 1.3 1.3z' fill='white'/></svg>">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+<div id="fondo"></div>
+<div id="credito"></div>
 
-<div class="layout">
-  <aside class="sidebar">
-    <div class="brand">
-      <div class="brand-logo">AI</div>
-      <div>
-        <h1>AI Hub OS</h1>
-        <p>Directorio Inteligente</p>
-      </div>
-    </div>
-
-    <input id="search" type="text" placeholder="Buscar por nombre o descripción..." class="search">
-
-    <div class="sidebar-section">
-      <h3>Filtrar por Etiquetas</h3>
-      <div id="tagsContainer" class="tags-scroll-container"></div>
-    </div>
-
-    <div class="sidebar-footer">
-      <button class="btn-action" onclick="toggleTheme()">🌓 Cambiar Aspecto</button>
-      <button class="btn-action btn-primary-sidebar" onclick="openAdminPanel()">🛠️ Administrar Enlaces</button>
-    </div>
-  </aside>
-
-  <main class="content">
-    <div id="categoriesContainer"></div>
-  </main>
-</div>
-
-<div id="modalOverlay" class="modal-overlay hidden" onclick="closeAdminPanelOutside(event)">
-  <div class="admin-modal" onclick="event.stopPropagation()">
-    <div class="modal-header">
-      <h2>Panel de Administración</h2>
-      <button class="btn-action" style="width:auto; padding:6px 12px; border-radius:6px;" onclick="closeAdminPanel()">✕ Cerrar</button>
-    </div>
-    
-    <div class="modal-body">
-      <div class="admin-form">
-        <input id="toolName" placeholder="Nombre de la herramienta (ej: Claude)">
-        <input id="toolUrl" placeholder="URL Destino (https://...)">
-        <input id="toolCategory" placeholder="Categoría (ej: Desarrollo)">
-        <input id="toolTags" placeholder="Etiquetas de control interno (separadas por comas)">
-        <textarea id="toolDescription" placeholder="Breve descripción ejecutiva en español..." rows="2"></textarea>
-        <button class="btn-action btn-primary-sidebar" onclick="saveTool()">Guardar Registro</button>
-      </div>
-
-      <div class="admin-list-container">
-        <h4>Registros Actuales de la Base de Datos</h4>
-        <div id="adminScrollList" class="admin-scroll-list"></div>
-      </div>
-    </div>
+<!-- Barra superior con el megamenú -->
+<header class="barra" id="barra">
+  <a class="marca" href="./" aria-label="Inicio"><span class="logo" data-ico="marcador" data-t="16"></span><span>Inicio</span></a>
+  <nav class="cats" id="cats" aria-label="Categorías de marcadores"></nav>
+  <span class="indicador" id="indicador" aria-hidden="true"></span>
+  <div class="acciones">
+    <div class="estado" id="estado" title="Estado de la sincronización"><i class="punto"></i><span>Local</span></div>
+    <button class="icono-btn" id="btnAnadir" title="Añadir marcador" aria-label="Añadir marcador" data-ico="mas"></button>
+    <button class="icono-btn" id="btnEditar" title="Personalizar el dashboard" aria-label="Personalizar el dashboard" data-ico="lapiz"></button>
+    <button class="icono-btn" id="btnGestor" title="Gestionar marcadores" aria-label="Gestionar marcadores" data-ico="lista"></button>
+    <button class="icono-btn" id="btnAjustes" title="Ajustes" aria-label="Ajustes" data-ico="ajustes"></button>
   </div>
-</div>
+</header>
+<div class="mega" id="mega" role="region" aria-label="Marcadores"></div>
 
-<script>
-// BASE DE DATOS LOCAL NATIVA CON LOS 44 REGISTROS COMPLETOS
-let tools = JSON.parse(localStorage.getItem('aihub_tools')) || [
-  {id: 1, name:'ChatGPT',url:'https://chat.openai.com/chat',category:'Chat IA',tags:['LLM','Multimodal','Productividad'],description:'Asistente multimodal generalista para razonamiento, programación y creación de contenido.'},
-  {id: 2, name:'Claude',url:'https://claude.ai/new',category:'Desarrollo',tags:['LLM','Coding','Artifacts','Reasoning'],description:'Modelo frontier especialmente fuerte en programación, razonamiento avanzado y textos largos.'},
-  {id: 3, name:'Claude Code',url:'https://www.anthropic.com/claude-code',category:'Desarrollo',tags:['CLI','Coding','Agentic'],description:'Entorno agentic de Claude para programación desde terminal y workflows de ingeniería.'},
-  {id: 4, name:'Perplexity',url:'https://www.perplexity.ai/',category:'Investigación',tags:['Buscar','Research','Web'],description:'Motor de respuestas IA orientado a investigación con referencias y navegación web integrada.'},
-  {id: 5, name:'DeepSeek',url:'https://www.deepseek.com/',category:'Desarrollo',tags:['Código','LLM','Reasoning'],description:'Modelo IA muy fuerte en programación, razonamiento lógico y tareas técnicas.'},
-  {id: 6, name:'Blackbox',url:'https://www.blackbox.ai/',category:'Desarrollo',tags:['Código','IDE','Developer'],description:'Asistente de programación con búsqueda de código y generación contextual.'},
-  {id: 7, name:'Qwen AI',url:'https://chat.qwenlm.ai/',category:'Chat IA',tags:['LLM','Multilingüe'],description:'Modelo de Alibaba optimizado para tareas multilingües y técnicas.'},
-  {id: 8, name:'Gemini',url:'https://bard.google.com/',category:'Chat IA',tags:['Google','Workspace'],description:'IA de Google integrada con búsqueda y ecosistema Workspace.'},
-  {id: 9, name:'v0',url:'https://v0.dev/',category:'Desarrollo',tags:['Frontend','UI'],description:'Generador de interfaces React/Tailwind mediante prompts.'},
-  {id: 10, name:'Lovable',url:'https://lovable.dev/',category:'Desarrollo',tags:['Apps','NoCode'],description:'Creación rápida de aplicaciones mediante IA conversacional.'},
-  {id: 11, name:'Bolt',url:'https://bolt.new/',category:'Desarrollo',tags:['Fullstack','Apps'],description:'Entorno IA para construir aplicaciones completas desde el navegador.'},
-  {id: 12, name:'21st.dev',url:'https://21st.dev/home',category:'Desarrollo',tags:['UI','Componentes'],description:'Biblioteca moderna de componentes UI para desarrollo frontend.'},
-  {id: 13, name:'Sourcegraph',url:'https://sourcegraph.com/',category:'Desarrollo',tags:['Código','Codebase'],description:'Motor de inteligencia y búsqueda avanzada sobre bases de código.'},
-  {id: 14, name:'Apify',url:'https://apify.com/',category:'Automatización',tags:['Scraping','Bots'],description:'Plataforma de scraping, automatización y agentes web.'},
-  {id: 15, name:'Emergent',url:'https://app.emergent.sh/',category:'Agentes IA',tags:['Agentes','Automatización'],description:'Plataforma para creación y orquestación de agentes IA.'},
-  {id: 16, name:'Adept',url:'https://www.adept.ai/',category:'Agentes IA',tags:['Computer Use','Agentes'],description:'IA enfocada en automatización y uso autónomo del ordenador.'},
-  {id: 17, name:'Krea',url:'https://www.krea.ai/home',category:'Imagen IA',tags:['Imagen','Diseño'],description:'Generación visual en tiempo real, upscale y creatividad asistida.'},
-  {id: 18, name:'Ideogram',url:'https://ideogram.ai/t/explore',category:'Imagen IA',tags:['Tipografía','Diseño'],description:'Generador visual especializado en texto dentro de imágenes.'},
-  {id: 19, name:'DALL·E',url:'https://openai.com/dall-e-2/',category:'Imagen IA',tags:['Imagen','OpenAI'],description:'Modelo de OpenAI para generación de imágenes mediante prompts.'},
-  {id: 20, name:'Kling',url:'https://klingai.com/',category:'Vídeo IA',tags:['Vídeo','Cine'],description:'Generación avanzada de vídeo IA con calidad cinematográfica.'},
-  {id: 21, name:'InVideo',url:'https://invideo.io/ai/',category:'Vídeo IA',tags:['Edición','Vídeo'],description:'Creación automática de vídeos desde texto o prompts.'},
-  {id: 22, name:'Higgsfield',url:'https://higgsfield.ai/',category:'Vídeo IA',tags:['Vídeo','Personajes'],description:'Generación de escenas y personajes IA para contenido visual.'},
-  {id: 23, name:'Pollo AI',url:'https://pollo.ai/',category:'Multimodal',tags:['Imagen','Vídeo'],description:'Suite multimodal con herramientas IA creativas.'},
-  {id: 24, name:'Suno',url:'https://suno.com/',category:'Audio IA',tags:['Música','Canciones'],description:'Generador completo de canciones con voz e instrumentación.'},
-  {id: 25, name:'Udio',url:'https://www.udio.com/',category:'Audio IA',tags:['Música','Producción'],description:'Plataforma IA avanzada para composición musical.'},
-  {id: 26, name:'Riffusion',url:'https://www.riffusion.com/?filter=staff-picks',category:'Audio IA',tags:['Música','Experimental'],description:'Generación musical experimental mediante difusión IA.'},
-  {id: 27, name:'RoEx Audio',url:'https://www.roexaudio.com/',category:'Audio IA',tags:['Mastering','Audio'],description:'Herramientas IA para mezcla y mastering.'},
-  {id: 28, name:'DopeLoop',url:'https://dopeloop.ai/',category:'Audio IA',tags:['Loops','Producción'],description:'Herramienta IA orientada a creación de loops musicales y composición rápida.'},
-  {id: 29, name:'Natural Readers',url:'https://www.naturalreaders.com/online/',category:'Audio IA',tags:['Voz','TTS'],description:'Conversión de texto a voz natural.'},
-  {id: 30, name:'GPTZero',url:'https://gptzero.me/',category:'Detección IA',tags:['Detector','Texto'],description:'Detector de contenido generado mediante inteligencia artificial.'},
-  {id: 31, name:'BypassGPT',url:'https://bypassgpt.ai/',category:'Humanización',tags:['Bypass','Texto'],description:'Humanización y reformulación para evasión de detectores IA.'},
-  {id: 32, name:'HIX Rewriter',url:'https://hix.ai/app/ai-writer/content-rewriter',category:'Humanización',tags:['Reescritura','Texto'],description:'Herramienta IA para reformulación y reescritura avanzada de contenido.'},
-  {id: 33, name:'HIX Bypass',url:'https://hix.ai/app/bypass-ai-detection',category:'Humanización',tags:['Bypass','Detector'],description:'Herramienta para reescribir contenido y evitar detección IA.'},
-  {id: 34, name:'Parafrasear AI',url:'https://www.parafrasear.ai/humanizar-texto',category:'Humanización',tags:['Parafraseo','Texto'],description:'Reescritura y humanización de textos generados por IA.'},
-  {id: 35, name:'ParaphraseTool',url:'https://www.paraphrasetool.ai/es/humanizar-el-texto-ai',category:'Humanización',tags:['Texto','Paráfrasis'],description:'Paráfrasis y reformulación de contenido textual.'},
-  {id: 36, name:'BananaPrompts',url:'https://bananaprompts.xyz/',category:'Prompts',tags:['Prompts','Biblioteca'],description:'Colección y explorador de prompts optimizados para IA.'},
-  {id: 37, name:'WolframAlpha',url:'https://www.wolframalpha.com/',category:'Ciencia',tags:['Matemáticas','Datos'],description:'Motor computacional de conocimiento científico y matemático.'},
-  {id: 38, name:'Tripo3D',url:'http://www.tripo3d.ai/',category:'3D IA',tags:['3D','Modelado'],description:'Generación automática de modelos 3D mediante IA.'},
-  {id: 39, name:'LetsView AI',url:'https://letsview.com/ai-tools',category:'Directorios',tags:['Catálogo','Herramientas'],description:'Directorio de herramientas inteligentes e IA.'},
-  {id: 40, name:'Tutorial IA',url:'https://eltecnologuia.com/crea-imagenes-de-cualquier-persona-con-ia-en-5-minutos-y-casi-gratis/',category:'Tutoriales',tags:['Guía','Imagen'],description:'Tutorial sobre generación de imágenes mediante inteligencia artificial.'},
-  {id: 41, name:'Abogado Virtual',url:'https://app.aiprm.com/gpts/g-j2sGXXAum/abogado-virtual-leyes-espana',category:'Legal',tags:['Derecho','GPT'],description:'Asistente GPT especializado en legislación española.'},
-  {id: 42, name:'OpenAI Usage',url:'https://platform.openai.com/usage',category:'APIs',tags:['API','Costes'],description:'Panel de consumo y métricas de llamadas API OpenAI.'},
-  {id: 43, name:'Qwen Chat',url:'https://chat.qwen.ai/',category:'Chat IA',tags:['LLM','Chat'],description:'Interfaz conversacional alternativa del ecosistema Qwen.'},
-  {id: 44, name:'v0 Chat',url:'https://v0.dev/chat',category:'Desarrollo',tags:['Frontend','Chat UI'],description:'Entorno conversacional de v0 para generación iterativa de interfaces.'}
-];
+<main id="principal">
+  <section class="hero">
+    <div class="reloj" id="reloj">--:--</div>
+    <div class="fecha" id="fecha"></div>
+    <form class="buscador" id="formBusqueda" autocomplete="off">
+      <span class="lupa" data-ico="buscar"></span>
+      <input id="busqueda" type="search" placeholder="Buscar con Brave o en tus marcadores…" aria-label="Buscar">
+      <div class="sugerencias" id="sugerencias" hidden></div>
+    </form>
+  </section>
+  <div id="contenido"></div>
+</main>
 
-// PERSISTENCIA DEL ORDEN DE CATEGORÍAS
-let categoryOrder = JSON.parse(localStorage.getItem('aihub_category_order')) || [];
-
-let selectedTags = [];
-let editIndex = null;
-
-// CONTROL DE ESTADO GLOBAL PARA DRAG & DROP
-let dragType = null; // 'card' o 'category'
-let draggedCardId = null;
-let draggedCategoryName = null;
-
-function toggleTheme() {
-  const current = document.documentElement.getAttribute('data-theme');
-  document.documentElement.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
-}
-
-function getUniqueTags() {
-  const tags = new Set();
-  tools.forEach(t => { if(t.tags) t.tags.forEach(tag => tags.add(tag)); });
-  return Array.from(tags).sort();
-}
-
-function renderTagsMenu() {
-  const container = document.getElementById('tagsContainer');
-  container.innerHTML = '';
-  const uniqueTags = getUniqueTags();
-
-  uniqueTags.forEach(tag => {
-    const isChecked = selectedTags.includes(tag);
-    container.innerHTML += `
-      <label class="tag-checkbox-item">
-        <input type="checkbox" value="${tag}" ${isChecked ? 'checked' : ''} onchange="handleTagFilterChange(this)">
-        <span>${tag}</span>
-      </label>
-    `;
-  });
-}
-
-function handleTagFilterChange(checkbox) {
-  if (checkbox.checked) {
-    selectedTags.push(checkbox.value);
-  } else {
-    selectedTags = selectedTags.filter(t => t !== checkbox.value);
-  }
-  renderCategories();
-}
-
-function syncCategoryOrder() {
-  const currentCategories = [...new Set(tools.map(t => t.category))];
-  categoryOrder = categoryOrder.filter(c => currentCategories.includes(c));
-  currentCategories.forEach(c => {
-    if (!categoryOrder.includes(c)) categoryOrder.push(c);
-  });
-  localStorage.setItem('aihub_category_order', JSON.stringify(categoryOrder));
-}
-
-// RENDERIZADO PRINCIPAL CON LOS LISTENERS DE ARRASTRE SEPARADOS
-function renderCategories() {
-  syncCategoryOrder();
-  const container = document.getElementById('categoriesContainer');
-  const query = document.getElementById('search').value.toLowerCase();
-  container.innerHTML = '';
-
-  categoryOrder.forEach((category) => {
-    const filteredTools = tools.filter(tool => {
-      if (tool.category !== category) return false;
-      const matchesSearch = tool.name.toLowerCase().includes(query) || tool.description.toLowerCase().includes(query);
-      const matchesTags = selectedTags.length === 0 || (tool.tags && selectedTags.every(t => tool.tags.includes(t)));
-      return matchesSearch && matchesTags;
-    });
-
-    if (filteredTools.length === 0 && query !== '') return;
-
-    const block = document.createElement('div');
-    block.className = 'category-block';
-    block.setAttribute('data-catname', category);
-    
-    // El bloque entero escucha el dragover/drop para saber si le cae una categoría o una tarjeta
-    block.addEventListener('dragover', (e) => handleBlockDragOver(e, block));
-    block.addEventListener('dragleave', () => block.classList.remove('drag-over-cat'));
-    block.addEventListener('drop', (e) => handleBlockDrop(e, category));
-
-    block.innerHTML = `
-      <h2 class="category-title" draggable="true">${category}</h2>
-      <div class="apps-grid" data-gridcat="${category}">
-        ${filteredTools.map((tool) => {
-          let hostname = '';
-          try { hostname = new URL(tool.url).hostname; } catch(e) { hostname = 'google.com'; }
-          return `
-            <a class="app-card" href="${tool.url}" target="_blank" title="${tool.description}"
-               draggable="true" 
-               data-toolid="${tool.id}"
-               data-toolcat="${category}">
-              <div class="app-icon">
-                <img src="https://www.google.com/s2/favicons?domain=${hostname}&sz=128" onerror="this.src='https://cdn-icons-png.flaticon.com/512/5278/5278402.png'">
-              </div>
-              <div class="app-info">
-                <div class="app-name">${tool.name}</div>
-                <div class="app-desc">${tool.description}</div>
-              </div>
-            </a>
-          `;
-        }).join('')}
+<!-- Diálogo: añadir / editar marcador -->
+<dialog id="dlgEnlace">
+  <form method="dialog" id="formEnlace">
+    <div class="cuerpo">
+      <h3 id="dlgEnlaceTitulo">Añadir marcador</h3>
+      <label class="campo"><span>Dirección web *</span><input name="u" type="url" required placeholder="https://…"></label>
+      <div class="dos">
+        <label class="campo"><span>Nombre</span><input name="t" placeholder="Se rellena solo"></label>
+        <label class="campo"><span>Descripción breve</span><input name="de" maxlength="70" placeholder="Para qué sirve"></label>
       </div>
-    `;
-
-    // Asignar eventos de arrastre al TÍTULO (Para mover categorías)
-    const titleElem = block.querySelector('.category-title');
-    titleElem.addEventListener('dragstart', (e) => handleCategoryDragStart(e, category));
-
-    // Asignar eventos de arrastre a las TARJETAS (Para mover registros)
-    block.querySelectorAll('.app-card').forEach(card => {
-      const cardId = card.getAttribute('data-toolid');
-      card.addEventListener('dragstart', (e) => handleCardDragStart(e, cardId));
-      card.addEventListener('dragover', (e) => e.preventDefault());
-      card.addEventListener('drop', (e) => handleCardDrop(e, cardId, category));
-    });
-
-    container.appendChild(block);
-  });
-
-  renderAdminList();
-}
-
-/* ================= LÓGICA DE DRAG & DROP SEPARADA INTERNA ================= */
-
-// Al iniciar el arrastre de una tarjeta
-function handleCardDragStart(e, toolId) {
-  dragType = 'card';
-  draggedCardId = toolId;
-  e.dataTransfer.setData('text/plain', toolId);
-  e.stopPropagation();
-}
-
-// Al soltar una tarjeta encima de OTRA tarjeta
-function handleCardDrop(e, targetToolId, targetCategory) {
-  e.preventDefault();
-  e.stopPropagation();
-
-  if (dragType !== 'card') return;
-
-  const fromIndex = tools.findIndex(t => t.id.toString() === draggedCardId.toString());
-  const toIndex = tools.findIndex(t => t.id.toString() === targetToolId.toString());
-
-  if (fromIndex > -1 && toIndex > -1 && fromIndex !== toIndex) {
-    const draggedItem = tools[fromIndex];
-    draggedItem.category = targetCategory; // Transfiere de categoría automáticamente si cambia de bloque
-
-    tools.splice(fromIndex, 1);
-    const newToIndex = tools.findIndex(t => t.id.toString() === targetToolId.toString());
-    tools.splice(newToIndex, 0, draggedItem);
-
-    localStorage.setItem('aihub_tools', JSON.stringify(tools));
-    renderCategories();
-  }
-}
-
-// Al iniciar el arrastre de una Categoría (Desde su título handle)
-function handleCategoryDragStart(e, categoryName) {
-  dragType = 'category';
-  draggedCategoryName = categoryName;
-  e.stopPropagation();
-}
-
-function handleBlockDragOver(e, blockElement) {
-  e.preventDefault();
-  if (dragType === 'category') {
-    blockElement.classList.add('drag-over-cat');
-  }
-}
-
-// Al soltar elementos en el contenedor general del bloque de categoría
-function handleBlockDrop(e, targetCategoryName) {
-  e.preventDefault();
-  
-  if (dragType === 'category') {
-    if (draggedCategoryName !== targetCategoryName) {
-      const fromIndex = categoryOrder.indexOf(draggedCategoryName);
-      const toIndex = categoryOrder.indexOf(targetCategoryName);
-      
-      if (fromIndex > -1 && toIndex > -1) {
-        categoryOrder.splice(fromIndex, 1);
-        categoryOrder.splice(toIndex, 0, draggedCategoryName);
-        localStorage.setItem('aihub_category_order', JSON.stringify(categoryOrder));
-        renderCategories();
-      }
-    }
-  } else if (dragType === 'card') {
-    // Si la tarjeta cae en una zona vacía del bloque o sobre una rejilla sin items
-    const fromIndex = tools.findIndex(t => t.id.toString() === draggedCardId.toString());
-    if (fromIndex > -1) {
-      const draggedItem = tools[fromIndex];
-      if (draggedItem.category !== targetCategoryName) {
-        draggedItem.category = targetCategoryName;
-        localStorage.setItem('aihub_tools', JSON.stringify(tools));
-        renderCategories();
-      }
-    }
-  }
-  document.querySelectorAll('.category-block').forEach(b => b.classList.remove('drag-over-cat'));
-}
-
-/* ================= CONTROL DE MODAL CENTRALIZADO ================= */
-function openAdminPanel() {
-  document.getElementById('modalOverlay').classList.remove('hidden');
-  document.body.classList.add('modal-open');
-  renderAdminList();
-}
-
-function closeAdminPanel() {
-  document.getElementById('modalOverlay').classList.add('hidden');
-  document.body.classList.remove('modal-open');
-  editIndex = null;
-}
-
-function closeAdminPanelOutside(e) {
-  closeAdminPanel();
-}
-
-function renderAdminList() {
-  const list = document.getElementById('adminScrollList');
-  list.innerHTML = '';
-
-  tools.forEach((tool, index) => {
-    list.innerHTML += `
-      <div class="admin-item">
-        <div style="display:flex; flex-direction:column; gap:2px; max-width:70%;">
-          <strong style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${tool.name}</strong>
-          <span style="color:var(--muted); font-size:11px;">Categoría: ${tool.category}</span>
-        </div>
-        <div class="admin-item-actions">
-          <button class="btn-edit" onclick="editTool(${index})">Editar</button>
-          <button class="btn-delete" onclick="deleteTool(${index})">Borrar</button>
-        </div>
+      <div class="dos">
+        <label class="campo"><span>Categoría</span><select name="c" id="selCat"></select></label>
+        <label class="campo"><span>Sección</span><select name="s" id="selSec"></select></label>
       </div>
-    `;
-  });
-}
+      <div class="dos">
+        <label class="campo" id="wNuevaCat" hidden><span>Nueva categoría</span><input name="nc" placeholder="Ej.: Fotografía"></label>
+        <label class="campo" id="wNuevaSec" hidden><span>Nueva sección</span><input name="ns" placeholder="Ej.: Tutoriales"></label>
+      </div>
+    </div>
+    <div class="pie">
+      <button class="btn" value="cancelar" formnovalidate>Cancelar</button>
+      <button class="btn prim" value="ok" id="dlgEnlaceOk">Guardar</button>
+    </div>
+  </form>
+</dialog>
 
-function saveTool() {
-  const name = document.getElementById('toolName').value.trim();
-  const url = document.getElementById('toolUrl').value.trim();
-  const category = document.getElementById('toolCategory').value.trim();
-  const tagsStr = document.getElementById('toolTags').value;
-  const description = document.getElementById('toolDescription').value.trim();
+<!-- Diálogo: añadir acceso a un bloque del dashboard -->
+<dialog id="dlgAcceso">
+  <form method="dialog" id="formAcceso">
+    <div class="cuerpo">
+      <h3>Añadir acceso al bloque</h3>
+      <label class="campo"><span>Busca entre tus marcadores…</span><input name="q" id="accesoBusq" placeholder="Ej.: Claude, Instagram, Marca"></label>
+      <div class="resultados-busq" id="accesoRes" hidden></div>
+      <p class="nota">…o escribe una dirección que no tengas guardada:</p>
+      <div class="dos">
+        <label class="campo"><span>Dirección web</span><input name="u" type="url" placeholder="https://…"></label>
+        <label class="campo"><span>Nombre</span><input name="t" placeholder="Opcional"></label>
+      </div>
+    </div>
+    <div class="pie">
+      <button class="btn" value="cancelar" formnovalidate>Cancelar</button>
+      <button class="btn prim" value="ok">Añadir</button>
+    </div>
+  </form>
+</dialog>
 
-  if(!name || !url || !category) return alert("Por favor completa al menos: Nombre, URL y Categoría.");
+<!-- Diálogo: ajustes -->
+<dialog id="dlgAjustes" style="width:min(640px,94vw)">
+  <form method="dialog" id="formAjustes">
+    <div class="cuerpo">
+      <h3>Ajustes</h3>
 
-  const tool = {
-    id: editIndex !== null ? tools[editIndex].id : Date.now(),
-    name,
-    url,
-    category,
-    tags: tagsStr.split(',').map(t => t.trim()).filter(t => t !== ""),
-    description
-  };
+      <h4>GitHub (guardar cambios en tu repositorio)</h4>
+      <p class="nota">Necesitas un <b>token de acceso de grano fino</b> con permiso <code>Contents: Read and write</code> solo sobre el repositorio de esta web. Se guarda únicamente en este navegador.</p>
+      <div class="dos">
+        <label class="campo"><span>Usuario u organización</span><input name="owner" placeholder="tu-usuario"></label>
+        <label class="campo"><span>Repositorio</span><input name="repo" placeholder="inicio"></label>
+      </div>
+      <div class="dos">
+        <label class="campo"><span>Rama</span><input name="branch" placeholder="main"></label>
+        <label class="campo"><span>Token</span><input name="token" type="password" placeholder="github_pat_…" autocomplete="off"></label>
+      </div>
+      <button type="button" class="btn" id="btnProbarGh">Probar conexión</button> <span class="nota" id="resProbarGh"></span>
 
-  if (editIndex === null) {
-    tools.push(tool);
-  } else {
-    tools[editIndex] = tool;
-    editIndex = null;
-  }
+      <h4>Privacidad</h4>
+      <p class="nota">Las webs de GitHub Pages son públicas. Si pones una contraseña, tus marcadores se guardan <b>cifrados</b> en el repositorio y nadie más podrá leerlos. Tendrás que escribirla una vez en cada navegador.</p>
+      <label class="campo"><span>Contraseña de cifrado (vacía = sin cifrar)</span><input name="pass" type="password" autocomplete="new-password"></label>
 
-  localStorage.setItem('aihub_tools', JSON.stringify(tools));
-  
-  document.getElementById('toolName').value = '';
-  document.getElementById('toolUrl').value = '';
-  document.getElementById('toolCategory').value = '';
-  document.getElementById('toolTags').value = '';
-  document.getElementById('toolDescription').value = '';
+      <h4>Guardar webs mientras navegas</h4>
+      <p class="nota">Arrastra este botón a la barra de marcadores de Brave. Cuando estés en una web que quieras guardar, púlsalo: se abrirá tu inicio con el formulario ya relleno.</p>
+      <a class="bookmarklet" id="bookmarklet" href="#">Guardar en mi inicio</a>
 
-  renderTagsMenu();
-  renderCategories();
-}
+      <h4>Tiempo</h4>
+      <div class="dos">
+        <label class="campo"><span>Ciudad</span><input name="ciudad" id="ciudadBusq" placeholder="Ej.: Córdoba"></label>
+        <label class="campo"><span>&nbsp;</span><select class="caja" id="ciudadRes"><option value="">— busca una ciudad —</option></select></label>
+      </div>
 
-function editTool(index) {
-  editIndex = index;
-  const tool = tools[index];
-  document.getElementById('toolName').value = tool.name;
-  document.getElementById('toolUrl').value = tool.url;
-  document.getElementById('toolCategory').value = tool.category;
-  document.getElementById('toolTags').value = tool.tags ? tool.tags.join(', ') : '';
-  document.getElementById('toolDescription').value = tool.description;
-}
+      <h4>Noticias</h4>
+      <div class="casillas" id="casNoticias"></div>
+      <div class="dos" style="margin-top:10px">
+        <label class="campo"><span>Añadir fuente RSS (nombre)</span><input id="rssNombre" placeholder="Ej.: Genbeta"></label>
+        <label class="campo"><span>Dirección del RSS</span><input id="rssUrl" placeholder="https://…/rss.xml"></label>
+      </div>
+      <button type="button" class="btn" id="btnAnadirRss">Añadir fuente</button>
 
-function deleteTool(index) {
-  if(confirm(`¿Estás seguro de que quieres eliminar esta herramienta?`)) {
-    tools.splice(index, 1);
-    localStorage.setItem('aihub_tools', JSON.stringify(tools));
-    renderTagsMenu();
-    renderCategories();
-  }
-}
+      <h4>Deportes</h4>
+      <div class="casillas" id="casLigas"></div>
 
-document.getElementById('search').addEventListener('input', renderCategories);
+      <h4>Fondo</h4>
+      <label class="campo"><span>Imagen de fondo</span>
+        <select name="fondo">
+          <option value="wiki">Foto del día de Wikimedia</option>
+          <option value="bing">Foto del día de Bing (necesita la tarea automática de GitHub)</option>
+          <option value="url">Una imagen concreta (dirección)</option>
+          <option value="color">Degradado sin foto</option>
+        </select></label>
+      <label class="campo" id="wFondoUrl"><span>Dirección de la imagen</span><input name="fondoUrl" placeholder="https://…/foto.jpg"></label>
 
-// RESET INICIAL LIMPIO DE CACHÉ VIEJA DE LA SESIÓN ANTERIOR (Opcional, para forzar los 44)
-if(!localStorage.getItem('aihub_tools') || JSON.parse(localStorage.getItem('aihub_tools')).length < 20) {
-  localStorage.setItem('aihub_tools', JSON.stringify(tools));
-}
+      <h4>Widgets visibles</h4>
+      <div class="casillas">
+        <label><input type="checkbox" name="w_tiempo"> Tiempo</label>
+        <label><input type="checkbox" name="w_noticias"> Noticias</label>
+        <label><input type="checkbox" name="w_deportes"> Deportes</label>
+      </div>
 
-// INICIALIZACIÓN
-renderTagsMenu();
-renderCategories();
-</script>
+      <h4>Iconos</h4>
+      <label class="campo"><span>De dónde sacar los favicons</span>
+        <select name="iconos">
+          <option value="web">De cada web directamente (más privado)</option>
+          <option value="duck">Servicio de DuckDuckGo (más fiable)</option>
+          <option value="google">Servicio de Google (más fiable, mayor tamaño)</option>
+        </select></label>
+
+      <h4>Importar y exportar</h4>
+      <p class="nota">Importa un archivo de marcadores exportado desde Brave, Chrome o Firefox (.html). Puedes sustituir todo o añadirlo a lo que ya tienes.</p>
+      <input type="file" id="archivoImportar" accept=".html,.htm,.json" hidden>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn" data-importar="sustituir">Importar y sustituir</button>
+        <button type="button" class="btn" data-importar="anadir">Importar y añadir</button>
+        <button type="button" class="btn" id="btnExportarHtml">Exportar para el navegador</button>
+        <button type="button" class="btn" id="btnExportarJson">Copia de seguridad (.json)</button>
+      </div>
+    </div>
+    <div class="pie">
+      <button class="btn" value="cancelar" formnovalidate>Cancelar</button>
+      <button class="btn prim" value="ok">Guardar ajustes</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Diálogo: contraseña para descifrar -->
+<dialog id="dlgPass">
+  <form method="dialog" id="formPass">
+    <div class="cuerpo">
+      <h3>Marcadores cifrados</h3>
+      <p class="nota">Escribe la contraseña con la que cifraste tus marcadores.</p>
+      <label class="campo"><span>Contraseña</span><input name="pass" type="password" required autocomplete="current-password"></label>
+      <label class="casillas"><label><input type="checkbox" name="recordar" checked> Recordarla en este navegador</label></label>
+      <p class="nota" id="passError" style="color:var(--bad)" hidden>Contraseña incorrecta.</p>
+    </div>
+    <div class="pie"><button class="btn prim" value="ok">Abrir</button></div>
+  </form>
+</dialog>
+
+<div class="aviso" id="aviso"><span id="avisoTxt"></span><button id="avisoDeshacer" hidden>Deshacer</button></div>
+
+<script src="assets/iconos.js"></script>
+<script src="assets/datos.js"></script>
+<script src="assets/widgets.js"></script>
+<script src="assets/app.js"></script>
 </body>
 </html>

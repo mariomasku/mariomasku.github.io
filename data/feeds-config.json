@@ -1,0 +1,8 @@
+{
+  "fuentes": [
+    { "id": "elpais", "nombre": "El País", "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada" },
+    { "id": "elpais-dep", "nombre": "El País Deportes", "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/deportes/portada" },
+    { "id": "xataka", "nombre": "Xataka", "url": "https://www.xataka.com/feedburner.xml" },
+    { "id": "marca", "nombre": "Marca", "url": "https://e00-marca.uecdn.es/rss/portada.xml" }
+  ]
+}

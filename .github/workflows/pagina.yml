@@ -1,0 +1,58 @@
+# Publica la página en GitHub Pages y actualiza noticias y foto de Bing.
+# Se ejecuta:
+#  - cada vez que se guarda algo en el repositorio (por ejemplo, un marcador nuevo)
+#  - cada 30 minutos, para refrescar las noticias
+#  - a mano, desde la pestaña "Actions"
+name: Publicar página de inicio
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Si llegan varias ejecuciones seguidas, solo se publica la última
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Descargar noticias y foto del día
+        # Si falla (una web caída, por ejemplo), la página se publica igualmente
+        continue-on-error: true
+        run: python scripts/actualizar_feeds.py
+
+      - name: Preparar los archivos de la web
+        run: |
+          mkdir -p _site
+          cp -r index.html assets data _site/
+          touch _site/.nojekyll
+
+      - name: Subir los archivos
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Publicar en GitHub Pages
+        id: despliegue
+        uses: actions/deploy-pages@v4
